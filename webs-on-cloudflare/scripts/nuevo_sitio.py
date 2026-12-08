@@ -32,7 +32,8 @@ def main():
         "DOMINIO": a.dominio,
         "DOMINIO_REGEX": a.dominio.replace(".", r"\."),
         "SLUG": re.sub(r"[^a-z0-9]+", "-", a.dominio.rsplit(".", 1)[0]).strip("-"),
-        "FECHA": datetime.date.today().isoformat(),
+        # 30 días atrás: un wrangler instalado hace semanas no arranca con una fecha posterior a su versión.
+        "FECHA": (datetime.date.today() - datetime.timedelta(days=30)).isoformat(),
     }
     for origen, salida in salidas.items():
         texto = origen.read_text(encoding="utf-8")

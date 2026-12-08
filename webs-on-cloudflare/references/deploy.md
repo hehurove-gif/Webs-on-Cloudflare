@@ -13,6 +13,8 @@ Documentación vigente: https://developers.cloudflare.com/workers/static-assets/
 }
 ```
 
+Si `wrangler dev` dice que la fecha de compatibilidad es más nueva que la que soporta, actualiza wrangler o usa la fecha que indica el error.
+
 Una SPA usa `"not_found_handling": "single-page-application"`. Para API, agrega `main` y `"run_worker_first": ["/api/*"]`.
 
 ## Publicar

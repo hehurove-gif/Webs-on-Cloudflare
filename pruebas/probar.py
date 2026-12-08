@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pruebas de la skill (ver PLAN_DE_PRUEBAS.md). Uso: python3 pruebas/probar.py"""
+import datetime
 import re
 import subprocess
 import sys
@@ -34,6 +35,8 @@ with tempfile.TemporaryDirectory() as tmp:
     prueba("P4 no sobrescribe", correr("nuevo_sitio.py", *args).returncode != 0)
     textos = "".join(f.read_text(encoding="utf-8") for f in sitio.rglob("*") if f.is_file())
     prueba("P5 sin marcadores y con texto escapado", "{{" not in textos and "&quot;Luna&quot; &amp; Sol" in textos)
+    fecha = re.search(r'"compatibility_date": "([\d-]+)"', (sitio / "wrangler.jsonc").read_text()).group(1)
+    prueba("P9 fecha de compatibilidad con margen", (datetime.date.today() - datetime.date.fromisoformat(fecha)).days >= 14)
     revisar = lambda: correr("revisar_indexacion.py", sitio / "public", "--dominio", "cafe-luna.mx")
     prueba("P6 la plantilla pasa la revisión", revisar().returncode == 0)
     robots = sitio / "public" / "robots.txt"
