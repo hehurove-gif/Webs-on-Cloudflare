@@ -16,3 +16,15 @@ h1 { font-size: clamp(2rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton { transition: none; } }
 @keyframes subir { from { opacity: 0; transform: translateY(1.5rem); } }
+
+/* Esqueletos de carga: una capa sobre cada bloque, así quitarla no mueve la página. */
+[data-skel] { position: relative; }
+.skel-on [data-skel]::after {
+  content: ""; position: absolute; inset: .5rem 0; border-radius: .75rem; pointer-events: none;
+  --base: color-mix(in srgb, CanvasText 8%, Canvas); --brillo: color-mix(in srgb, CanvasText 14%, Canvas);
+  background: linear-gradient(100deg, var(--base) 40%, var(--brillo) 50%, var(--base) 60%) 100% 0 / 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skel-on [data-skel]::after { animation: brillo 1.4s linear infinite; }
+}
+@keyframes brillo { to { background-position: 0 0; } }

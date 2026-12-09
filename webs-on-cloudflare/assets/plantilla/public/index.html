@@ -11,16 +11,17 @@
   <meta property="og:title" content="{{NOMBRE}}">
   <meta property="og:description" content="{{DESCRIPCION}}">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/js/esqueletos.js"></script>
   <script src="/js/analytics.js" defer></script>
 </head>
 <body>
   <main>
-    <section class="portada">
+    <section class="portada" data-skel>
       <h1>{{NOMBRE}}</h1>
       <p>{{DESCRIPCION}}</p>
       <a class="boton" href="#contacto">Contacto</a>
     </section>
-    <section id="contacto" class="aparece">
+    <section id="contacto" class="aparece" data-skel>
       <h2>Contacto</h2>
       <p>Pendiente: escribe aquí cómo contactarte.</p>
     </section>

@@ -29,7 +29,7 @@ Guía a la persona por siete fases. Cada una termina con un entregable y una pue
 | 2 | Investigar | Competidores, palabras que la gente busca, referencias visuales, con enlaces | Hay datos con fuente, no suposiciones | `references/descubrimiento.md` |
 | 3 | Delimitar | `docs/BRIEF.md` con lo que entra y lo que NO entra | La persona aprueba el alcance | `references/descubrimiento.md` |
 | 4 | MVP | Sitio mínimo funcionando en local | Plan de pruebas 4 en verde | `references/mvp.md` |
-| 5 | Front: diseño y animación | Identidad, estados, movimiento, móvil | Pruebas 4 y 5 en verde, capturas revisadas | `references/frontend.md` |
+| 5 | Front: diseño y animación | Identidad, estados, esqueletos de carga, movimiento, móvil | Pruebas 4 y 5 en verde, capturas revisadas | `references/frontend.md` |
 | 6 | Deploy en Cloudflare | URL pública con dominio y despliegue por push | La URL responde (confirmado por ti o la persona) | `references/deploy.md` |
 | 7 | Indexación | Search Console, sitemap enviado, analítica | Sitemap leído y URL solicitada | `references/indexacion.md` |
 
@@ -39,7 +39,7 @@ Las fases 1 y 3 necesitan la aprobación de la persona porque cambiar de tema de
 
 ## Atajos
 
-- Proyecto nuevo: `python3 scripts/nuevo_sitio.py DESTINO --nombre "..." --dominio ejemplo.com --descripcion "..."` copia la plantilla (HTML + CSS puro, 404, robots, sitemap, cabeceras, wrangler).
+- Proyecto nuevo: `python3 scripts/nuevo_sitio.py DESTINO --nombre "..." --dominio ejemplo.com --descripcion "..."` copia la plantilla (HTML + CSS puro, esqueletos de carga, 404, robots, sitemap, cabeceras, wrangler).
 - Antes de publicar y en la fase 7: `python3 scripts/revisar_indexacion.py DESTINO/public --dominio ejemplo.com`.
 - Solo piden indexar un sitio existente: ve a la fase 7.
 
