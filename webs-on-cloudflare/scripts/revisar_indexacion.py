@@ -77,7 +77,8 @@ def revisar(carpeta, dominio):
             fallas.append(f"index.html: debe tener un h1 (tiene {p.h1})")
         if not propia(p.canonical):
             fallas.append(f"index.html: canonical ausente o fuera de https://{dominio} ({p.canonical})")
-        if "noindex" in p.robots or "none" in p.robots:
+        # "max-image-preview:none" no es noindex: se comparan directivas completas.
+        if {"noindex", "none"} & set(re.split(r"[,\s]+", p.robots)):
             fallas.append("index.html: tiene noindex")
 
     robots = leer("robots.txt")

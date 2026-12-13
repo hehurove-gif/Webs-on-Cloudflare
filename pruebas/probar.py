@@ -47,5 +47,7 @@ with tempfile.TemporaryDirectory() as tmp:
     index = sitio / "public" / "index.html"
     index.write_text(index.read_text().replace("<head>", '<head><meta name="robots" content="noindex">'))
     prueba("P8 detecta noindex", "tiene noindex" in revisar().stdout)
+    index.write_text(index.read_text().replace('content="noindex"', 'content="max-image-preview:none"'))
+    prueba("P10 max-image-preview:none no es noindex", revisar().returncode == 0)
 
 sys.exit(1 if fallas else 0)
