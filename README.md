@@ -1,6 +1,6 @@
 # Webs on Cloudflare
 
-Skill para Claude: llevar un sitio web de la idea a Google en siete fases (tema, investigación, alcance, MVP, diseño y animación, deploy en Cloudflare, indexación).
+Skill de Claude para llevar un sitio web desde la idea hasta su aparición en Google, en siete fases (tema, investigación, alcance, MVP, diseño y animación, deploy en Cloudflare e indexación).
 
 ## Instalar
 - **Claude (web o escritorio):** sube el archivo `webs-on-cloudflare.skill`, o la carpeta `webs-on-cloudflare/` comprimida en ZIP, en la sección de skills.
